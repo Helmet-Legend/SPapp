@@ -185,3 +185,66 @@ test('la toute première question indique qu\'on peut désactiver les questions,
     await app.click('#reglagesBtn');
     await expect(app.locator('#qdjSwitch')).toHaveAttribute('aria-checked', 'false');
 });
+
+test('banque : aucune question en double, et les 50 questions du lot 2 sont présentes', () => {
+    const enonces = questions.map(q => q.q.trim().toLowerCase());
+    expect(new Set(enonces).size).toBe(questions.length);
+    expect(questions.filter(q => q.lot === 2)).toHaveLength(50);
+    expect(questions.length).toBeGreaterThanOrEqual(170);
+});
+
+test('« Encore une » ne repose jamais deux fois la même question, ni celle du jour', async ({ app }) => {
+    const vues = [(await questionAffichee(app)).id];
+    for (let i = 0; i < 40; i++) {
+        await repondre(app, true);
+        await app.click('#qdj .qdj-btn:has-text("Encore une")');
+        vues.push((await questionAffichee(app)).id);
+    }
+    expect(new Set(vues).size).toBe(vues.length);
+    // Les questions tirées sont retirées de la file : la file et les questions vues ne se recoupent pas
+    const e = await lireEtat(app);
+    expect(e.file.filter(id => vues.includes(id) && id !== vues[vues.length - 1])).toEqual([]);
+});
+
+test('au changement de cycle, les questions posées récemment passent en fin de file', async ({ app }) => {
+    const tous = questions.map(q => q.id);
+    const recents = tous.slice(0, 60);
+    await ecrireEtat(app, { jour: jourDecale(-1), id: recents[0], repondu: true, file: [], recents, connues: tous });
+    await recharger(app);
+    const duJour = (await questionAffichee(app)).id;
+    const e = await lireEtat(app);
+    expect(recents).not.toContain(duJour);
+    expect(e.file).toHaveLength(tous.length - 1);
+    expect(new Set(e.file.concat(duJour)).size).toBe(tous.length);
+    // les 60 questions récentes sont à la fin, la plus récente en tout dernier
+    expect(e.file.slice(-60)).toEqual(recents.slice().reverse());
+});
+
+test('une mise à jour de la banque glisse les nouvelles questions dans la file en cours, une seule fois', async ({ app }) => {
+    const anciennes = questions.filter(q => !q.lot).map(q => q.id);
+    const nouvelles = questions.filter(q => q.lot === 2).map(q => q.id);
+    // Appareil resté sur l'ancienne banque : question du jour faite, 20 questions restantes dans la file
+    await ecrireEtat(app, { jour: jourDecale(0), id: anciennes[0], repondu: true, choisi: 0, file: anciennes.slice(1, 21) });
+    await recharger(app);
+    let e = await lireEtat(app);
+    for (const id of nouvelles) expect(e.file).toContain(id);
+    expect(e.file).toHaveLength(20 + nouvelles.length);
+    expect(new Set(e.file).size).toBe(e.file.length);
+    expect(e.file.slice(0, 40).some(id => nouvelles.includes(id))).toBe(true);   // mélangées, pas toutes à la fin
+    expect(e.connues).toHaveLength(questions.length);
+    const avant = e.file.slice();
+    await recharger(app);
+    e = await lireEtat(app);
+    expect(e.file).toEqual(avant);
+});
+
+test('le lendemain, on évite de reprendre la fiche de la question de la veille', async ({ app }) => {
+    const tous = questions.map(q => q.id);
+    const a = questions.find(q => q.fiche === 'suap-rcp');
+    const b = questions.find(q => q.fiche === a.fiche && q.id !== a.id);
+    const c = questions.find(q => q.fiche !== a.fiche);
+    await ecrireEtat(app, { jour: jourDecale(-1), id: a.id, repondu: true, file: [b.id, c.id], recents: [a.id], connues: tous });
+    await recharger(app);
+    expect((await questionAffichee(app)).id).toBe(c.id);
+    expect((await lireEtat(app)).file).toEqual([b.id]);
+});
