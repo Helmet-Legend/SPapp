@@ -4,21 +4,32 @@
  * Une carte en haut de l'accueil : une question à 4 choix par jour, tirée de
  * data/questions.json. Rien n'est bloquant et tout reste sur l'appareil.
  *
- *  - rotation sans doublon : chaque question sort une fois par cycle, puis l'ordre est remélangé ;
- *  - une question ratée revient 3 à 7 jours plus tard, et sort de la file après 2 bonnes réponses de suite ;
+ *  - rotation sans doublon : chaque question sort une fois par cycle, que ce soit la question du jour
+ *    ou un « Encore une » (les deux piochent dans la même file), puis l'ordre est remélangé ;
+ *  - au changement de cycle, les 60 dernières questions posées passent en fin de file : aucune ne
+ *    revient avant d'avoir vu la majeure partie de la banque ; deux jours de suite, on évite aussi
+ *    de rester sur la même fiche ;
+ *  - une nouvelle question ajoutée à la banque est glissée dans la file en cours (sans attendre le cycle suivant) ;
+ *  - une question ratée revient UNE fois, une dizaine de jours plus tard, et disparaît dès qu'on y répond juste
+ *    (ratée une 2e fois : nouveau rappel 14 jours plus tard) ; jamais deux rappels deux jours de suite ;
  *  - série de jours consécutifs ; bouton « Encore une » pour réviser à la demande ;
  *  - seules les questions dont la fiche existe dans l'appli sont posées (la version sans les
  *    pages SDIS 34 n'a donc pas besoin d'un fichier de questions à part) ;
  *  - désactivable dans Réglages, masquable jusqu'à la prochaine ouverture de l'appli.
  *
  * Pour ajouter une question : une entrée dans data/questions.json (id unique, fiche = id d'un module).
+ * Le champ « lot » (2 pour la série de 50 questions de décembre 2026) ne sert qu'à repérer, chez
+ * quelqu'un qui utilisait déjà l'appli, les questions qu'il n'a jamais vues : les lots suivants n'ont pas
+ * besoin de numéro, la liste des questions connues est enregistrée sur l'appareil.
  */
 const QuestionDuJour = (function () {
     'use strict';
 
     const CLE = 'vulcain.qdj';
     const CLE_MASQUE = 'vulcain.qdj.masque';
-    const JOURS_RAPPEL = [3, 5, 7];      // délai avant de reposer une question ratée (selon le nombre d'échecs)
+    const JOURS_RAPPEL = [10, 14];       // délai avant de reposer une question ratée (selon le nombre d'échecs)
+    const MEMOIRE = 60;                  // nombre de questions récemment posées dont on se souvient
+    const FICHES_ESPACEES = 2;           // on évite de reprendre la fiche d'une des 2 dernières questions
 
     let eligibles = [];
     let parId = {};
@@ -67,7 +78,10 @@ const QuestionDuJour = (function () {
             choisi: typeof e.choisi === 'number' ? e.choisi : -1,
             serie: e.serie || 0,
             derniere: e.derniere || '',
+            derniereRevue: e.derniereRevue || '',   // dernier jour où la question du jour était un rappel
             file: Array.isArray(e.file) ? e.file : [],
+            recents: Array.isArray(e.recents) ? e.recents : [],     // identifiants, du plus récent au plus ancien
+            connues: Array.isArray(e.connues) ? e.connues : null,   // questions déjà présentes dans la file ou posées
             erreurs: (e.erreurs && typeof e.erreurs === 'object') ? e.erreurs : {}
         };
     }
@@ -78,22 +92,67 @@ const QuestionDuJour = (function () {
         try { return sessionStorage.getItem(CLE_MASQUE) === '1'; } catch (err) { return false; }
     }
 
+    /* ---------- Mémoire et file des questions ---------- */
+    function noterVue(id) {
+        etat.recents = etat.recents.filter(function (x) { return x !== id; });
+        etat.recents.unshift(id);
+        if (etat.recents.length > MEMOIRE) etat.recents.length = MEMOIRE;
+    }
+    // Les questions « trop récentes » : jamais plus de la moitié de la banque, pour qu'il reste toujours du choix
+    function recentes() {
+        return etat.recents.slice(0, Math.min(MEMOIRE, Math.floor(eligibles.length / 2)));
+    }
+    // Nouveau cycle : tout est remélangé, mais les questions posées récemment passent en fin de file
+    // (la plus récente en dernier), donc elles ne reviennent pas avant d'avoir parcouru presque toute la banque
+    function nouveauCycle() {
+        const recents = recentes().filter(function (id) { return parId[id]; });
+        const frais = melanger(eligibles.map(function (q) { return q.id; })).filter(function (id) { return recents.indexOf(id) < 0; });
+        etat.file = frais.concat(recents.slice().reverse());
+    }
+    // Prend la prochaine question de la file, en sautant celles qui sont interdites et, si possible,
+    // celles dont la fiche vient d'être interrogée
+    function piocher(interdits) {
+        etat.file = etat.file.filter(function (id) { return parId[id]; });
+        if (!etat.file.length) nouveauCycle();
+        const fiches = etat.recents.slice(0, FICHES_ESPACEES).map(function (id) { return parId[id] && parId[id].fiche; });
+        let i = etat.file.findIndex(function (id) { return !interdits[id] && fiches.indexOf(parId[id].fiche) < 0; });
+        if (i < 0) i = etat.file.findIndex(function (id) { return !interdits[id]; });
+        if (i < 0) i = 0;
+        return parId[etat.file.splice(i, 1)[0]];
+    }
+    // Une question ajoutée à la banque entre dans la file en cours à une place tirée au hasard
+    function integrerNouvelles() {
+        const ids = eligibles.map(function (q) { return q.id; });
+        if (!etat.connues) {
+            const premiereFois = !etat.id && !etat.file.length;
+            // Appli déjà utilisée avant la mise à jour : seules les questions du lot 2 sont inconnues
+            etat.connues = premiereFois ? ids : eligibles.filter(function (q) { return !(q.lot > 1); }).map(function (q) { return q.id; });
+        }
+        const nouvelles = ids.filter(function (id) {
+            return etat.connues.indexOf(id) < 0 && id !== etat.id && etat.file.indexOf(id) < 0;
+        });
+        nouvelles.forEach(function (id) {
+            etat.file.splice(Math.floor(Math.random() * (etat.file.length + 1)), 0, id);
+        });
+        etat.connues = ids;
+        ecrireEtat();
+    }
+
     /* ---------- Choix de la question du jour ---------- */
     function choisirDuJour(jour) {
         // 1. une question ratée dont l'échéance est passée
-        const dues = eligibles.filter(function (q) {
+        // (pas deux jours de suite : la veille n'était pas déjà un rappel)
+        const dues = etat.derniereRevue === decaler(jour, -1) ? [] : eligibles.filter(function (q) {
             return etat.erreurs[q.id] && etat.erreurs[q.id].due <= jour;
         }).sort(function (a, b) { return etat.erreurs[a.id].due < etat.erreurs[b.id].due ? -1 : 1; });
-        if (dues.length) return dues[0];
-        // 2. la suite du cycle en cours, sans doublon
-        etat.file = etat.file.filter(function (id) { return parId[id]; });
-        if (!etat.file.length) {
-            let nouvelle = melanger(eligibles.map(function (q) { return q.id; }));
-            // une question qui vient de sortir ne rouvre pas le cycle suivant
-            if (nouvelle.length > 1 && nouvelle[0] === etat.id) nouvelle.push(nouvelle.shift());
-            etat.file = nouvelle;
+        if (dues.length) {
+            etat.derniereRevue = jour;
+            // elle est reposée maintenant : elle ne ressort pas une 2e fois dans le cycle en cours
+            etat.file = etat.file.filter(function (id) { return id !== dues[0].id; });
+            return dues[0];
         }
-        return parId[etat.file.shift()];
+        // 2. la suite du cycle en cours, sans doublon
+        return piocher({});
     }
 
     function preparerLeJour() {
@@ -101,6 +160,7 @@ const QuestionDuJour = (function () {
         jourAffiche = jour;
         if (etat.jour !== jour || !parId[etat.id]) {
             const q = choisirDuJour(jour);
+            noterVue(q.id);
             etat.jour = jour;
             etat.id = q.id;
             etat.ordre = ordreDesChoix(q);
@@ -130,9 +190,7 @@ const QuestionDuJour = (function () {
                 due: decaler(jour, JOURS_RAPPEL[Math.min(echecs, JOURS_RAPPEL.length - 1)])
             };
         } else if (e) {
-            e.bons = (e.bons || 0) + 1;
-            if (e.bons >= 2) delete etat.erreurs[q.id];
-            else e.due = decaler(jour, 7);
+            delete etat.erreurs[q.id];     // bien répondu : elle ne revient plus (jusqu'au prochain cycle)
         }
     }
 
@@ -162,9 +220,15 @@ const QuestionDuJour = (function () {
     }
 
     function encoreUne() {
-        const autres = eligibles.filter(function (q) { return q.id !== (vue && vue.q.id) && q.id !== etat.id; });
-        const pool = autres.length ? autres : eligibles;
-        const q = pool[Math.floor(Math.random() * pool.length)];
+        // « Encore une » pioche dans la même file que la question du jour : jamais deux fois la même question
+        // dans un cycle, et rien qui ait été posé récemment
+        const interdits = {};
+        interdits[etat.id] = true;
+        if (vue) interdits[vue.q.id] = true;
+        recentes().forEach(function (id) { interdits[id] = true; });
+        const q = piocher(interdits);
+        noterVue(q.id);
+        ecrireEtat();
         vue = { q: q, ordre: ordreDesChoix(q), repondu: false, choisi: -1 };
         vueEstDuJour = false;
         detail = false;
@@ -255,7 +319,7 @@ const QuestionDuJour = (function () {
             verdict.tabIndex = -1;
             retour.appendChild(verdict);
             retour.appendChild(el('p', 'qdj-expl', q.explication));
-            if (!juste) retour.appendChild(el('p', 'qdj-rappel', 'Cette question reviendra dans quelques jours.'));
+            if (!juste) retour.appendChild(el('p', 'qdj-rappel', 'Cette question reviendra une fois, dans une dizaine de jours.'));
             const actions = el('div', 'qdj-actions');
             actions.appendChild(bouton('Voir la fiche', 'qdj-btn qdj-btn-fiche', ouvrirFiche));
             actions.appendChild(bouton('Encore une', 'qdj-btn', encoreUne));
@@ -298,6 +362,7 @@ const QuestionDuJour = (function () {
         parId = {};
         eligibles.forEach(function (q) { parId[q.id] = q; });
         etat = lireEtat();
+        if (eligibles.length) integrerNouvelles();
         const b = document.getElementById('qdjSwitch');
         if (b) b.addEventListener('click', basculer);
         majInterrupteur();
