@@ -84,34 +84,51 @@ test('la série continue d\'un jour à l\'autre et repart à 1 après une pause'
     await expect(app.locator('.qdj-serie')).toContainText('1 jour');
 });
 
-test('une réponse fausse programme un rappel à J+3, et la question revient ce jour-là', async ({ app }) => {
+test('une réponse fausse programme un seul rappel à J+10, et il disparaît dès qu\'on y répond juste', async ({ app }) => {
     await repondre(app, false);
     await expect(app.locator('.qdj-verdict')).toHaveText('Pas tout à fait.');
     await expect(app.locator('.qdj-choix-btn.qdj-faux')).toHaveCount(1);
     await expect(app.locator('.qdj-choix-btn.qdj-bon')).toHaveCount(1);
+    await expect(app.locator('.qdj-rappel')).toContainText('une fois');
     const etat = await lireEtat(app);
     const id = etat.id;
-    expect(etat.erreurs[id].due).toBe(jourDecale(3));
+    expect(etat.erreurs[id].due).toBe(jourDecale(10));
     // Le jour de l'échéance : la question ratée est reposée en priorité
     etat.jour = jourDecale(-1);
     etat.erreurs[id].due = jourDecale(0);
     await ecrireEtat(app, etat);
     await recharger(app);
-    const q = await questionAffichee(app);
-    expect(q.id).toBe(id);
-    // Deux bonnes réponses de suite la font sortir de la file
+    expect((await questionAffichee(app)).id).toBe(id);
+    // Une seule bonne réponse suffit : plus de rappel
     await repondre(app, true);
-    let e = await lireEtat(app);
-    expect(e.erreurs[id].bons).toBe(1);
-    expect(e.erreurs[id].due).toBe(jourDecale(7));
-    e.jour = jourDecale(-1);
-    e.erreurs[id].due = jourDecale(0);
+    const e = await lireEtat(app);
+    expect(e.erreurs[id]).toBeUndefined();
+});
+
+test('ratée une 2e fois, la question revient 14 jours plus tard ; jamais deux rappels deux jours de suite', async ({ app }) => {
+    const [a, b] = questions;
+    const hier = jourDecale(-1);
+    // a et b sont dues, la veille n'était pas un rappel : on pose a, et b attend le lendemain
+    await ecrireEtat(app, { jour: hier, id: questions[2].id, repondu: true, derniere: hier, serie: 1,
+        erreurs: { [a.id]: { echecs: 1, bons: 0, due: jourDecale(-2) }, [b.id]: { echecs: 1, bons: 0, due: jourDecale(-1) } } });
+    await recharger(app);
+    expect((await questionAffichee(app)).id).toBe(a.id);
+    await repondre(app, false);
+    expect((await lireEtat(app)).erreurs[a.id].due).toBe(jourDecale(14));
+    // Lendemain : la veille était un rappel, donc on repart sur la file normale, pas sur b
+    const e = await lireEtat(app);
+    e.jour = hier;
+    e.derniereRevue = hier;
     await ecrireEtat(app, e);
     await recharger(app);
-    expect((await questionAffichee(app)).id).toBe(id);
-    await repondre(app, true);
-    e = await lireEtat(app);
-    expect(e.erreurs[id]).toBeUndefined();
+    expect((await questionAffichee(app)).id).not.toBe(b.id);
+    // Le surlendemain : b est toujours due et repasse en priorité
+    const e2 = await lireEtat(app);
+    e2.jour = hier;
+    e2.derniereRevue = jourDecale(-2);
+    await ecrireEtat(app, e2);
+    await recharger(app);
+    expect((await questionAffichee(app)).id).toBe(b.id);
 });
 
 test('rotation : la file contient chaque question une seule fois, et 6 jours de suite donnent 6 questions différentes', async ({ app }) => {

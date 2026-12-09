@@ -10,7 +10,8 @@
  *    revient avant d'avoir vu la majeure partie de la banque ; deux jours de suite, on évite aussi
  *    de rester sur la même fiche ;
  *  - une nouvelle question ajoutée à la banque est glissée dans la file en cours (sans attendre le cycle suivant) ;
- *  - une question ratée revient 3 à 7 jours plus tard, et sort de la file après 2 bonnes réponses de suite ;
+ *  - une question ratée revient UNE fois, une dizaine de jours plus tard, et disparaît dès qu'on y répond juste
+ *    (ratée une 2e fois : nouveau rappel 14 jours plus tard) ; jamais deux rappels deux jours de suite ;
  *  - série de jours consécutifs ; bouton « Encore une » pour réviser à la demande ;
  *  - seules les questions dont la fiche existe dans l'appli sont posées (la version sans les
  *    pages SDIS 34 n'a donc pas besoin d'un fichier de questions à part) ;
@@ -26,7 +27,7 @@ const QuestionDuJour = (function () {
 
     const CLE = 'vulcain.qdj';
     const CLE_MASQUE = 'vulcain.qdj.masque';
-    const JOURS_RAPPEL = [3, 5, 7];      // délai avant de reposer une question ratée (selon le nombre d'échecs)
+    const JOURS_RAPPEL = [10, 14];       // délai avant de reposer une question ratée (selon le nombre d'échecs)
     const MEMOIRE = 60;                  // nombre de questions récemment posées dont on se souvient
     const FICHES_ESPACEES = 2;           // on évite de reprendre la fiche d'une des 2 dernières questions
 
@@ -77,6 +78,7 @@ const QuestionDuJour = (function () {
             choisi: typeof e.choisi === 'number' ? e.choisi : -1,
             serie: e.serie || 0,
             derniere: e.derniere || '',
+            derniereRevue: e.derniereRevue || '',   // dernier jour où la question du jour était un rappel
             file: Array.isArray(e.file) ? e.file : [],
             recents: Array.isArray(e.recents) ? e.recents : [],     // identifiants, du plus récent au plus ancien
             connues: Array.isArray(e.connues) ? e.connues : null,   // questions déjà présentes dans la file ou posées
@@ -139,10 +141,12 @@ const QuestionDuJour = (function () {
     /* ---------- Choix de la question du jour ---------- */
     function choisirDuJour(jour) {
         // 1. une question ratée dont l'échéance est passée
-        const dues = eligibles.filter(function (q) {
+        // (pas deux jours de suite : la veille n'était pas déjà un rappel)
+        const dues = etat.derniereRevue === decaler(jour, -1) ? [] : eligibles.filter(function (q) {
             return etat.erreurs[q.id] && etat.erreurs[q.id].due <= jour;
         }).sort(function (a, b) { return etat.erreurs[a.id].due < etat.erreurs[b.id].due ? -1 : 1; });
         if (dues.length) {
+            etat.derniereRevue = jour;
             // elle est reposée maintenant : elle ne ressort pas une 2e fois dans le cycle en cours
             etat.file = etat.file.filter(function (id) { return id !== dues[0].id; });
             return dues[0];
@@ -186,9 +190,7 @@ const QuestionDuJour = (function () {
                 due: decaler(jour, JOURS_RAPPEL[Math.min(echecs, JOURS_RAPPEL.length - 1)])
             };
         } else if (e) {
-            e.bons = (e.bons || 0) + 1;
-            if (e.bons >= 2) delete etat.erreurs[q.id];
-            else e.due = decaler(jour, 7);
+            delete etat.erreurs[q.id];     // bien répondu : elle ne revient plus (jusqu'au prochain cycle)
         }
     }
 
@@ -317,7 +319,7 @@ const QuestionDuJour = (function () {
             verdict.tabIndex = -1;
             retour.appendChild(verdict);
             retour.appendChild(el('p', 'qdj-expl', q.explication));
-            if (!juste) retour.appendChild(el('p', 'qdj-rappel', 'Cette question reviendra dans quelques jours.'));
+            if (!juste) retour.appendChild(el('p', 'qdj-rappel', 'Cette question reviendra une fois, dans une dizaine de jours.'));
             const actions = el('div', 'qdj-actions');
             actions.appendChild(bouton('Voir la fiche', 'qdj-btn qdj-btn-fiche', ouvrirFiche));
             actions.appendChild(bouton('Encore une', 'qdj-btn', encoreUne));
