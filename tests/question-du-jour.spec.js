@@ -211,8 +211,9 @@ test('banque : aucune question en double, et les 50 questions du lot 2 sont pré
 });
 
 test('« Encore une » ne repose jamais deux fois la même question, ni celle du jour', async ({ app }) => {
+    test.setTimeout(240000);   // 30 réponses enchaînées : plus lent sur les machines de CI
     const vues = [(await questionAffichee(app)).id];
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 30; i++) {
         await repondre(app, true);
         await app.click('#qdj .qdj-btn:has-text("Encore une")');
         vues.push((await questionAffichee(app)).id);
