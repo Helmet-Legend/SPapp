@@ -1906,6 +1906,822 @@
    ],
    "bonne": 1,
    "explication": "Deux lignes guides de 60 m par engin-pompe urbain. Les prolongements et dérivations relèvent des équipes IBNB-ELD."
+  },
+  {
+   "id": "sap-01",
+   "theme": "Secours à personne",
+   "fiche": "suap-ages",
+   "sdis34": false,
+   "q": "Quelle tranche d'âge correspond au nourrisson en secours à personne ?",
+   "choix": [
+    "Les 24 premières heures de vie",
+    "Du 1er au 28e jour",
+    "De 28 jours à 1 an",
+    "De 1 an à la puberté (≈ 15 ans)"
+   ],
+   "bonne": 2,
+   "explication": "Juste-né : H0 à H24 ; nouveau-né : J1 à J28 ; nourrisson : J29 à 1 an ; enfant : de 1 an à la puberté (≈ 15 ans) ; adulte : au-delà de la puberté.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "sap-02",
+   "theme": "Arrêt cardiaque",
+   "fiche": "suap-rcp",
+   "sdis34": false,
+   "q": "Quand le pouls fémoral est-il admis lors d'une RCP ?",
+   "choix": [
+    "Chez le juste-né et le nouveau-né",
+    "Chez tous les enfants",
+    "Chez l'adulte uniquement",
+    "Jamais, quel que soit l'âge"
+   ],
+   "bonne": 0,
+   "explication": "Le pouls fémoral est proscrit, sauf pour le juste-né et le nouveau-né. Pour les autres victimes, le pouls carotidien reste la référence.",
+   "lot": 2
+  },
+  {
+   "id": "sap-03",
+   "theme": "Arrêt cardiaque",
+   "fiche": "suap-rcp",
+   "sdis34": false,
+   "q": "Quel BAVU utilise-t-on chez une victime de moins de 20 kg ?",
+   "choix": [
+    "BAVU adulte de 1 600 à 2 000 mL",
+    "BAVU de 250 mL",
+    "BAVU pédiatrique de 450 à 500 mL",
+    "Aucun : on insuffle en bouche-à-bouche"
+   ],
+   "bonne": 2,
+   "explication": "BAVU pédiatrique de 450 à 500 mL en dessous de 20 kg (adulte : 1 600 à 2 000 mL). Le BAVU de 250 mL a été retiré de la dotation des VSAV. Chez le nouveau-né, ventilation douce à 2 doigts jusqu'à ce que la poitrine se soulève.",
+   "lot": 2
+  },
+  {
+   "id": "sap-04",
+   "theme": "Hémorragies",
+   "fiche": "suap-hemorragies",
+   "sdis34": false,
+   "q": "Le saignement reprend malgré un garrot bien posé. Que fait-on ?",
+   "choix": [
+    "On serre encore le même garrot au maximum",
+    "On pose un 2e garrot entre le 1er et la racine du membre",
+    "On pose un 2e garrot en dessous du 1er",
+    "On remplace le garrot par un pansement compressif"
+   ],
+   "bonne": 1,
+   "explication": "Si le saignement reprend malgré le garrot : second garrot entre le premier et la racine du membre. Vérifier régulièrement et fréquemment l'efficacité, isoler la victime du sol et la couvrir (hypothermie).",
+   "lot": 2
+  },
+  {
+   "id": "sap-05",
+   "theme": "Hémorragies",
+   "fiche": "suap-hemorragies",
+   "sdis34": false,
+   "q": "Un pansement non occlusif à 3 côtés est posé sur une plaie pénétrante du thorax. Quel côté laisse-t-on libre ?",
+   "choix": [
+    "Le côté supérieur",
+    "Le côté inférieur",
+    "Le côté droit",
+    "Aucun : les 4 côtés sont fixés"
+   ],
+   "bonne": 1,
+   "explication": "Côté inférieur libre : effet valve, l'air sort à l'expiration et n'entre pas à l'inspiration. Plaies multiples : un seul pansement 3 côtés par hémithorax, sur la plaie la plus haute ayant un caractère soufflant.",
+   "lot": 2
+  },
+  {
+   "id": "sap-06",
+   "theme": "Brûlures",
+   "fiche": "suap-brulures",
+   "sdis34": false,
+   "q": "Selon la règle des 9 de Wallace, quel pourcentage de surface représente la tête d'un enfant ?",
+   "choix": [
+    "9 %",
+    "14 %",
+    "17 %",
+    "18 %"
+   ],
+   "bonne": 2,
+   "explication": "Tête : 17 % chez l'enfant contre 9 % chez l'adulte. Dans les deux cas, la main de la victime représente 1 % de la surface totale.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "sap-07",
+   "theme": "Brûlures",
+   "fiche": "suap-brulures",
+   "sdis34": false,
+   "q": "Dans quel délai après la brûlure le refroidissement à l'eau garde-t-il un intérêt ?",
+   "choix": [
+    "Moins de 5 minutes",
+    "Moins de 30 minutes",
+    "Moins de 2 heures",
+    "Sans limite de temps"
+   ],
+   "bonne": 1,
+   "explication": "Brûlure de moins de 30 min : arrosage de 10 à 20 min. Pas de refroidissement pour un brûlé inconscient, en détresse circulatoire, ou avec une surface brûlée supérieure à 20 % chez l'adulte ou 10 % chez l'enfant.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "sap-08",
+   "theme": "Oxygène",
+   "fiche": "suap-oxygene",
+   "sdis34": false,
+   "q": "Quel est le débit initial d'oxygène avec un masque haute concentration (MHC) ?",
+   "choix": [
+    "2 L/min",
+    "6 L/min",
+    "9 L/min",
+    "15 L/min"
+   ],
+   "bonne": 3,
+   "explication": "MHC : 15 L/min au départ (plage de 9 à 15 L/min). MHC avec ballon réserve : 9 L/min au départ (6 à 9). Lunettes à oxygène : 2 L/min (1 à 6).",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "sap-09",
+   "theme": "Oxygène",
+   "fiche": "pse-5",
+   "sdis34": false,
+   "q": "Pourquoi ne met-on jamais de corps gras sur une bouteille ou un détendeur d'oxygène ?",
+   "choix": [
+    "L'oxygène est un comburant : il peut enflammer graisses et poussières",
+    "L'oxygène est lui-même un gaz inflammable",
+    "Le gras fait gonfler les joints du détendeur",
+    "Le gras fausse la lecture du manomètre"
+   ],
+   "bonne": 0,
+   "explication": "L'oxygène est un comburant : il active la combustion et peut enflammer graisses et poussières. Mains propres sans graisse, tuyaux spécifiques, ni corps gras, ni solvant, ni aérosol pour nettoyer.",
+   "lot": 2
+  },
+  {
+   "id": "sap-10",
+   "theme": "Accouchement inopiné",
+   "fiche": "suap-accouchement",
+   "sdis34": false,
+   "q": "Sur quel côté retourne-t-on une femme enceinte placée en PLS ?",
+   "choix": [
+    "Le côté gauche",
+    "Le côté droit",
+    "Peu importe",
+    "On la laisse sur le dos"
+   ],
+   "bonne": 0,
+   "explication": "Côté gauche, pour éviter une détresse circulatoire par compression des vaisseaux abdominaux. En attente : position où elle se sent le mieux, ou allongée légèrement sur le côté gauche.",
+   "lot": 2
+  },
+  {
+   "id": "sap-11",
+   "theme": "Traumatismes",
+   "fiche": "suap-trauma",
+   "sdis34": false,
+   "q": "Comment examine-t-on le bassin d'une victime de traumatisme ?",
+   "choix": [
+    "En appuyant fermement sur les deux ailes iliaques",
+    "Par palpation douce et prudente, sans exercer de pression",
+    "En balançant doucement le bassin",
+    "On ne l'examine jamais"
+   ],
+   "bonne": 1,
+   "explication": "Plus de pression du bassin : l'examen se fait par palpation douce et prudente. La contention pelvienne se pose sur recommandation médicale (médecin ou infirmier SP présent, ou médecin régulateur) en cas de suspicion de traumatisme du bassin à haute énergie.",
+   "lot": 2
+  },
+  {
+   "id": "sap-12",
+   "theme": "Nombreuses victimes (NOVI)",
+   "fiche": "gdossuap-novi",
+   "sdis34": false,
+   "q": "Au tri de nombreuses victimes, quelle couleur pour une victime consciente, sans détresse vitale, qui ne peut pas se déplacer seule ?",
+   "choix": [
+    "Vert",
+    "Rouge",
+    "Jaune",
+    "Noir"
+   ],
+   "bonne": 2,
+   "explication": "Jaune : consciente, sans détresse vitale, ne peut pas se déplacer seule. Vert : peut se déplacer seule ou avec aide. Rouge : perte de connaissance qui respire, détresse vitale évidente ou hémorragie. Noir : décès ne faisant aucun doute, ou perte de connaissance sans respiration après libération des voies aériennes.",
+   "lot": 2
+  },
+  {
+   "id": "rout-01",
+   "theme": "Secours routier",
+   "fiche": "gdo-routier-securite",
+   "sdis34": false,
+   "q": "Combien de flèches lumineuses d'urgence (FLU) peut-on installer simultanément au maximum ?",
+   "choix": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "bonne": 1,
+   "explication": "Pas plus de 2 FLU simultanées, gestionnaires et sapeurs-pompiers confondus. La signalisation d'urgence posée par le SIS est ensuite remplacée au plus vite par l'exploitant.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "rout-02",
+   "theme": "Secours routier",
+   "fiche": "gdo-routier-securite",
+   "sdis34": false,
+   "q": "Qui assure la régulation de la circulation sur un accident routier ?",
+   "choix": [
+    "Les sapeurs-pompiers du premier engin",
+    "Les forces de l'ordre",
+    "Le chef d'agrès du VSAV",
+    "Toujours l'exploitant de la route"
+   ],
+   "bonne": 1,
+   "explication": "La régulation de la circulation incombe aux forces de l'ordre, pas aux sapeurs-pompiers, qui mettent en place la signalisation temporaire d'urgence pour sécuriser la zone.",
+   "lot": 2
+  },
+  {
+   "id": "rout-03",
+   "theme": "Secours routier",
+   "fiche": "gdo-routier-securite",
+   "sdis34": false,
+   "q": "Quel zonage a priori applique-t-on autour d'un feu de véhicule ?",
+   "choix": [
+    "10 m",
+    "25 m",
+    "50 m",
+    "100 m"
+   ],
+   "bonne": 2,
+   "explication": "Zonage a priori de 50 m autour d'un feu de véhicule. Zonage général : zone d'exclusion (rouge), contrôlée (orange), de soutien (verte).",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "rout-04",
+   "theme": "Véhicules électriques et hybrides",
+   "fiche": "gouv-vehicules",
+   "sdis34": true,
+   "q": "De quelle couleur sont les câbles haute tension d'un véhicule électrique ou hybride ?",
+   "choix": [
+    "Rouge",
+    "Jaune",
+    "Orange",
+    "Bleu"
+   ],
+   "bonne": 2,
+   "explication": "Câbles orange : haute tension, on n'agit jamais dessus, ni sur les tuyaux. Les batteries haute tension fonctionnent entre 200 et 600 V.",
+   "lot": 2
+  },
+  {
+   "id": "rout-05",
+   "theme": "Photovoltaïque",
+   "fiche": "gdo-photovoltaique",
+   "sdis34": false,
+   "q": "Avant l'attaque d'un feu avec des panneaux photovoltaïques, par quoi commence la coupure d'urgence ?",
+   "choix": [
+    "Par le côté courant continu (DC), au niveau des panneaux",
+    "Par le côté courant alternatif (AC), avec l'AGCP",
+    "Par le débranchement des câbles des panneaux",
+    "Par aucune coupure : on attaque directement"
+   ],
+   "bonne": 1,
+   "explication": "Coupure d'urgence côté AC d'abord (AGCP), puis côté DC. Les câbles entre panneaux et onduleur restent sous tension en journée, même disjoncteurs actionnés. Jet droit proscrit ; jet diffusé d'attaque à plus de 5 m.",
+   "lot": 2
+  },
+  {
+   "id": "ris-01",
+   "theme": "Matières dangereuses",
+   "fiche": "tmd",
+   "sdis34": false,
+   "q": "Que signifie la lettre X placée devant un code danger (exemple X338) ?",
+   "choix": [
+    "Matière explosive",
+    "Matière radioactive",
+    "Ne pas utiliser d'eau",
+    "Danger pour l'environnement"
+   ],
+   "bonne": 2,
+   "explication": "X : ne pas utiliser d'eau. Exemple : X338 = très inflammable, réagit dangereusement avec l'eau. Un chiffre doublé (33, 66, 88) intensifie le danger.",
+   "lot": 2
+  },
+  {
+   "id": "ris-02",
+   "theme": "Matières dangereuses",
+   "fiche": "etiquettes-danger",
+   "sdis34": true,
+   "q": "Quelle classe ADR regroupe les matières qui dégagent des gaz inflammables au contact de l'eau ?",
+   "choix": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "5.1"
+   ],
+   "bonne": 2,
+   "explication": "4.1 : solides inflammables ; 4.2 : spontanément inflammables ; 4.3 : dégagent des gaz inflammables au contact de l'eau ; 5.1 : comburants.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "ris-03",
+   "theme": "Gaz et distances de sécurité",
+   "fiche": "distances",
+   "sdis34": false,
+   "q": "Une canalisation de transport de gaz haute pression de Ø 300 mm fuit. Quel périmètre de sécurité applique-t-on ?",
+   "choix": [
+    "50 m",
+    "100 m",
+    "300 m",
+    "500 m"
+   ],
+   "bonne": 2,
+   "explication": "Réseau de transport (HP, 16 à 65 bars, GRTgaz) : périmètre en mètres = diamètre de la conduite en millimètres (Ø 500 mm : 500 m). Réseau de distribution : exclusion 50 m, zone contrôlée 100 m.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "ris-04",
+   "theme": "Gaz et distances de sécurité",
+   "fiche": "distances",
+   "sdis34": false,
+   "q": "Quelle zone d'exclusion pour une bouteille d'acétylène soumise à l'incendie ?",
+   "choix": [
+    "50 m",
+    "100 m",
+    "200 m",
+    "300 m"
+   ],
+   "bonne": 2,
+   "explication": "Acétylène soumis à l'incendie : exclusion 200 m, zone contrôlée 300 m. Pour une fuite d'acétylène, enflammée ou non : exclusion 50 m, zone contrôlée 100 m.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "ris-05",
+   "theme": "Lignes électriques",
+   "fiche": "electrique",
+   "sdis34": true,
+   "q": "Quelle tension porte une ligne dite « moyenne tension » (HTA) du réseau de distribution ?",
+   "choix": [
+    "230 à 400 V",
+    "20 000 V",
+    "63 000 V",
+    "400 000 V"
+   ],
+   "bonne": 1,
+   "explication": "HTA : 20 000 V (domaine de 1 000 à 50 000 V en alternatif). Basse tension : 230-400 V. HTB : 63 000, 225 000 ou 400 000 V.",
+   "lot": 2
+  },
+  {
+   "id": "inc-01",
+   "theme": "Points d'eau incendie",
+   "fiche": "rdmi-pei",
+   "sdis34": true,
+   "q": "Que signifie un poteau ou une bouche d'incendie de couleur bleue ?",
+   "choix": [
+    "Eau sous pression permanente",
+    "Aspiration, sans pression : mise en aspiration",
+    "Eau brute non potable",
+    "Borne de puisage à faible débit"
+   ],
+   "bonne": 1,
+   "explication": "Bleu : poteaux et bouches d'aspiration, sans pression. Rouge : sous pression ; jaune : surpressé (plus de 8 bars, précautions pour la pompe) ; vert : borne de puisage, hors DECI, non utilisable par les sapeurs-pompiers.",
+   "lot": 2
+  },
+  {
+   "id": "inc-02",
+   "theme": "Zonage opérationnel",
+   "fiche": "rdmi-zones",
+   "sdis34": true,
+   "q": "Dans quelle zone met-on en place le point de contrôle d'accès (PCA) ?",
+   "choix": [
+    "Zone d'exclusion",
+    "Zone contrôlée",
+    "Zone de soutien",
+    "Dans les trois zones"
+   ],
+   "bonne": 1,
+   "explication": "Zone contrôlée : zone de travail et de préparation, accès contrôlé aux personnels SP, avec PCA. En zone d'exclusion, la pénétration se fait obligatoirement en binôme, avec les EPI complets.",
+   "lot": 2
+  },
+  {
+   "id": "inc-03",
+   "theme": "Zonage opérationnel",
+   "fiche": "rdmi-zones",
+   "sdis34": true,
+   "q": "Face à la façade A (façade d'attaque), où se trouve la façade B ?",
+   "choix": [
+    "À gauche",
+    "À droite",
+    "À l'arrière",
+    "Du même côté que A"
+   ],
+   "bonne": 0,
+   "explication": "A : façade d'attaque ; B : côté gauche ; C : façade arrière ; D : côté droit (sens horaire vu du dessus).",
+   "lot": 2
+  },
+  {
+   "id": "inc-04",
+   "theme": "Ligne de vie et ARI",
+   "fiche": "rdeb-engagement",
+   "sdis34": true,
+   "q": "Quelle consommation d'air retient-on pour un binôme engagé en sauvetage ?",
+   "choix": [
+    "≈ 50 l/min",
+    "≈ 105 l/min",
+    "≈ 135 l/min",
+    "≈ 200 l/min"
+   ],
+   "bonne": 2,
+   "explication": "Sauvetage : ≈ 135 l/min, engagement de moins de 5 min, potentiel physique fortement altéré. À vue en air vicié : ≈ 50 l/min ; avec ligne de vie : ≈ 105 l/min.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "inc-05",
+   "theme": "Mousses",
+   "fiche": "mousses-action",
+   "sdis34": false,
+   "q": "Lequel de ces effets n'est PAS un mode d'action de la mousse ?",
+   "choix": [
+    "Isolement",
+    "Étouffement",
+    "Dilution du combustible",
+    "Écran contre le rayonnement"
+   ],
+   "bonne": 2,
+   "explication": "Quatre modes d'action : isolement, étouffement, refroidissement (l'eau libérée se vaporise) et écran contre le rayonnement.",
+   "lot": 2
+  },
+  {
+   "id": "inc-06",
+   "theme": "Silos",
+   "fiche": "gdosilo-extinction",
+   "sdis34": false,
+   "q": "Que fait le grain au contact de l'eau, d'où le risque d'un excès d'eau sur un silo ?",
+   "choix": [
+    "Il gonfle",
+    "Il se tasse et libère l'air emprisonné",
+    "Il devient incombustible",
+    "Il se dessèche"
+   ],
+   "bonne": 0,
+   "explication": "Le grain gonfle : poids accru en cellule, risque d'éclatement du silo, prise en masse qui rend la vidange impossible. Feu à cœur : eau a priori à proscrire ; mousse à moyen foisonnement à privilégier.",
+   "lot": 2
+  },
+  {
+   "id": "inc-07",
+   "theme": "Familles d'habitation",
+   "fiche": "rdmi-habitations",
+   "sdis34": true,
+   "q": "Jusqu'à quel niveau s'étend la 3e famille B d'habitation ?",
+   "choix": [
+    "R+3",
+    "R+7",
+    "R+9",
+    "R+17"
+   ],
+   "bonne": 2,
+   "explication": "3e famille A : R+7 maximum ; 3e famille B : R+9 maximum avec colonne sèche (PEI ≤ 60 m). 4e famille : plancher bas du niveau le plus haut à 50 m, soit environ R+17.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "inc-08",
+   "theme": "Auto-sauvetage",
+   "fiche": "gtosauv-auto",
+   "sdis34": false,
+   "q": "Dans le message de détresse NELAR, que signifie la lettre A ?",
+   "choix": [
+    "Alerte déclenchée",
+    "Autonomie restante (ou pression de chaque bouteille)",
+    "Accès au sinistre",
+    "Appui demandé"
+   ],
+   "bonne": 1,
+   "explication": "NELAR : Nom, Engin, Localisation, Autonomie restante (à défaut la pression dans chaque bouteille), Renfort nécessaire ou non. Le message commence par « URGENT, URGENT, URGENT ».",
+   "lot": 2
+  },
+  {
+   "id": "fdf-06",
+   "theme": "Feux de forêts",
+   "fiche": "gdo-milieux",
+   "sdis34": false,
+   "q": "Quelle strate de végétation est à l'origine des feux de cimes ?",
+   "choix": [
+    "Muscinale (litière)",
+    "Herbacée",
+    "Arbustive",
+    "Arborescente"
+   ],
+   "bonne": 3,
+   "explication": "Strate arborescente : combustibilité élevée, feux de cimes ; les pinèdes émettent des brandons. L'arbustive en est le vecteur vers les cimes ; l'herbacée est le siège des départs.",
+   "lot": 2
+  },
+  {
+   "id": "fdf-07",
+   "theme": "Feux de forêts",
+   "fiche": "gto-securite",
+   "sdis34": false,
+   "q": "De part et d'autre de l'axe d'un largage d'aéronef, quelle distance évacue-t-on ?",
+   "choix": [
+    "10 m",
+    "20 m",
+    "40 m",
+    "100 m"
+   ],
+   "bonne": 2,
+   "explication": "Évacuer l'axe de largage : 40 m de part et d'autre (choc, chute avec le retardant visqueux). Rotor d'hélicoptère : casque lunettes baissées, se baisser, jamais sous la machine.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "fdf-08",
+   "theme": "Feux de forêts",
+   "fiche": "gto-feux-tactiques",
+   "sdis34": true,
+   "q": "Qui autorise le recours à un feu tactique ?",
+   "choix": [
+    "Le propriétaire du terrain",
+    "Le maire de la commune",
+    "Le COS",
+    "Le chef de secteur le plus proche"
+   ],
+   "bonne": 2,
+   "explication": "Autorisation obligatoire du COS (« feu tactique autorisé »), même sans accord du propriétaire (Code forestier, art. L131-3). Personnel formé, au minimum un cadre feux tactiques ; information des chefs de secteur et de l'officier AERO.",
+   "lot": 2
+  },
+  {
+   "id": "fdf-09",
+   "theme": "Feux de forêts",
+   "fiche": "gdo-grands-feux",
+   "sdis34": false,
+   "q": "Dès la demande de moyens aériens nationaux, quel cadre le COS désigne-t-il ?",
+   "choix": [
+    "Un cadre AERO",
+    "Un officier sécurité",
+    "Un chef de secteur DFCI",
+    "Un officier transmissions"
+   ],
+   "bonne": 0,
+   "explication": "Un cadre AERO (« AERO + nom du feu ») veille l'AIR/SOL jusqu'au départ du dernier aéronef, déchargé de toute autre tâche si possible.",
+   "lot": 2
+  },
+  {
+   "id": "cdt-01",
+   "theme": "Ordres de commandement",
+   "fiche": "smes",
+   "sdis34": false,
+   "q": "Dans l'ordre initial SMES (chef d'agrès, chef d'équipe), que signifie la dernière lettre S ?",
+   "choix": [
+    "Situation",
+    "Sécurité",
+    "Sauvetage",
+    "Surveillance"
+   ],
+   "bonne": 1,
+   "explication": "SMES : Situation, Mission, Exécution, Sécurité (mesures de sécurité individuelles et collectives).",
+   "lot": 2
+  },
+  {
+   "id": "cdt-02",
+   "theme": "Ordres de commandement",
+   "fiche": "soiec",
+   "sdis34": false,
+   "q": "Dans l'ordre SOIEC du chef de groupe, que signifie la lettre I ?",
+   "choix": [
+    "Information",
+    "Idée de manœuvre",
+    "Intervention",
+    "Itinéraire"
+   ],
+   "bonne": 1,
+   "explication": "SOIEC : Situation, Objectif, Idée de manœuvre, Exécution, Commandement.",
+   "lot": 2
+  },
+  {
+   "id": "cdt-03",
+   "theme": "Ordres de commandement",
+   "fiche": "dpif",
+   "sdis34": false,
+   "q": "Quel ordre permet de passer les consignes à tous les chefs d'agrès avant le départ ?",
+   "choix": [
+    "L'ordre de mouvement DPIF",
+    "L'ordre préparatoire PATRAC DR",
+    "L'ordre SAOIECL",
+    "L'ordre SOIEC"
+   ],
+   "bonne": 0,
+   "explication": "DPIF (ordre de mouvement) : Direction générale, Point à atteindre, Itinéraire, Formation du groupe. PATRAC DR est l'ordre préparatoire d'un déplacement de groupe ou de colonne.",
+   "lot": 2
+  },
+  {
+   "id": "cdt-04",
+   "theme": "Ordres de commandement",
+   "fiche": "patrac-dr",
+   "sdis34": false,
+   "q": "Quelle autonomie en alimentation prévoit-on dans l'ordre préparatoire PATRAC DR ?",
+   "choix": [
+    "6 heures",
+    "12 heures",
+    "24 heures",
+    "72 heures"
+   ],
+   "bonne": 2,
+   "explication": "« Rations et autonomie (prévoir 24 h) » à la lettre A (Alimentation). PATRAC DR : Personnel, Armement, Tenue, Radio, Alimentation, Commandement, Déroulement, Rendez-vous.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "cdt-05",
+   "theme": "Soutien psychologique",
+   "fiche": "sante-psy",
+   "sdis34": false,
+   "q": "Quel numéro national de prévention du suicide est gratuit et ouvert 24 h sur 24 ?",
+   "choix": [
+    "3114",
+    "3919",
+    "115",
+    "119"
+   ],
+   "bonne": 0,
+   "explication": "Le 3114 est ouvert à tous, y compris aux collègues inquiets pour un camarade. En urgence ou détresse grave : 15 ou 112. Ne jamais laisser seule une personne en danger.",
+   "lot": 2
+  },
+  {
+   "id": "spe-01",
+   "theme": "Plongée",
+   "fiche": "sal-physique",
+   "sdis34": false,
+   "q": "De combien la pression augmente-t-elle tous les 10 m d'eau de mer ?",
+   "choix": [
+    "0,5 bar",
+    "1 bar",
+    "2 bars",
+    "10 bars"
+   ],
+   "bonne": 1,
+   "explication": "Pabs = Patm + Phydro : environ 1 bar de plus tous les 10 m. À − 30 m, la pression absolue est de 4 bars.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "spe-02",
+   "theme": "Plongée",
+   "fiche": "sal-barotraumatismes",
+   "sdis34": false,
+   "q": "Un litre de gaz en surface (cavité fermée) : quel volume occupe-t-il à − 10 m ?",
+   "choix": [
+    "0,25 L",
+    "0,33 L",
+    "0,5 L",
+    "0,75 L"
+   ],
+   "bonne": 2,
+   "explication": "À − 10 m (2 bars) : 0,5 L ; à − 20 m : 0,33 L ; à − 30 m : 0,25 L. La variation est la plus forte dans les 10 premiers mètres.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "spe-03",
+   "theme": "Milieux périlleux",
+   "fiche": "impm-milieux",
+   "sdis34": false,
+   "q": "Quel milieu périlleux est un passage encaissé, principalement vertical, en eau ou à sec ?",
+   "choix": [
+    "Souterrain",
+    "Canyon",
+    "Montagne",
+    "Falaise"
+   ],
+   "bonne": 1,
+   "explication": "Canyon : principalement vertical, en eau ou à sec, surtout dans le sud et le sud-est de la France (gorges du Verdon). Dangers : montée des eaux, courant, chutes de pierres, hypothermie.",
+   "lot": 2
+  },
+  {
+   "id": "spe-04",
+   "theme": "Milieux périlleux",
+   "fiche": "smpm-principes",
+   "sdis34": false,
+   "q": "Comment considère-t-on un ancrage artificiel (cheville, piton, broche, coinceur) ?",
+   "choix": [
+    "Fiable s'il est neuf",
+    "Jamais considéré comme fiable : on le multiplie",
+    "Fiable s'il est en acier",
+    "Fiable en milieu bâti uniquement"
+   ],
+   "bonne": 1,
+   "explication": "Ancrage artificiel : jamais considéré comme fiable ; toujours multiplié (2 à 6) quand il porte un dispositif exigeant une fiabilité totale (tête de puits, treuil). Un ancrage naturel jugé fiable n'a pas besoin d'être multiplié.",
+   "lot": 2
+  },
+  {
+   "id": "spe-05",
+   "theme": "Lot de sauvetage (LSPCC)",
+   "fiche": "lspcc-noeuds",
+   "sdis34": true,
+   "q": "De quel pourcentage le nœud de 8 double réduit-il la résistance de la corde ?",
+   "choix": [
+    "10 %",
+    "15 %",
+    "30 %",
+    "50 %"
+   ],
+   "bonne": 2,
+   "explication": "Nœud de 8 double : − 30 % (boucle ≈ 60 cm, queue ≥ 10 cm). Nœud de plein poing sur la sangle répartitrice : − 15 %.",
+   "fixe": true,
+   "lot": 2
+  },
+  {
+   "id": "od-01",
+   "theme": "Opérations diverses",
+   "fiche": "ascenseurs",
+   "sdis34": true,
+   "q": "En cas de feu dans les étages, peut-on utiliser l'ascenseur comme moyen d'évacuation ?",
+   "choix": [
+    "Oui, pour gagner du temps",
+    "Non, sauf exception encadrée (IGH)",
+    "Oui, s'il est en bon état de marche",
+    "Oui, mais pour les victimes seulement"
+   ],
+   "bonne": 1,
+   "explication": "L'ascenseur n'est jamais un moyen d'évacuation pour les sapeurs-pompiers en cas de feu dans les étages, sauf exception encadrée (IGH) : un court-circuit ou un arrêt sur un palier embrasé aurait des conséquences dramatiques.",
+   "lot": 2
+  },
+  {
+   "id": "od-02",
+   "theme": "Opérations diverses",
+   "fiche": "nac",
+   "sdis34": false,
+   "q": "Que fait-on d'un nouvel animal de compagnie (NAC) capturé ?",
+   "choix": [
+    "On le relâche loin des habitations",
+    "On le relâche s'il s'agit d'une espèce locale",
+    "On ne le relâche jamais dans la nature",
+    "On le relâche après 24 h d'observation"
+   ],
+   "bonne": 2,
+   "explication": "Un NAC capturé ne se relâche jamais dans la nature. Tant qu'il n'est pas identifié par un spécialiste, on le considère comme dangereux : pas de capture à mains nues ni avec les gants de feu, et on ne cherche pas à le tuer.",
+   "lot": 2
+  },
+  {
+   "id": "od-03",
+   "theme": "Opérations diverses",
+   "fiche": "materiel-epuisement",
+   "sdis34": true,
+   "q": "Dans un local inondé, que fait-on en priorité avant de s'engager avec des pompes ?",
+   "choix": [
+    "Couper l'alimentation électrique (ou protéger les installations qui restent sous tension)",
+    "Mettre la pompe en route pour baisser le niveau",
+    "Ouvrir toutes les portes pour évacuer l'eau",
+    "Boucher l'égout"
+   ],
+   "bonne": 0,
+   "explication": "Couper l'alimentation électrique en priorité et ne s'engager qu'après confirmation de la coupure ; puis reconnaître les locaux, supprimer la cause, évaluer les risques (asphyxie, noyade, effondrement). En cas de crue, inutile de pomper tant que la décrue n'est pas amorcée.",
+   "lot": 2
+  },
+  {
+   "id": "cond-01",
+   "theme": "Conduite",
+   "fiche": "cod1",
+   "sdis34": false,
+   "q": "Dans le triptyque de la priorité opérationnelle, « être vu » + « être entendu » donne quoi ?",
+   "choix": [
+    "Être prioritaire de droit",
+    "Être compris (priorité accordée)",
+    "Être dispensé du code de la route",
+    "Être autorisé à franchir un feu rouge clignotant"
+   ],
+   "bonne": 1,
+   "explication": "Vu (gyrophare, feux) + entendu (avertisseur 2-tons) = compris : la priorité est accordée, pas acquise. Même sous avertisseurs, restent interdits : franchir un feu rouge clignotant (passage à niveau, pont mobile), dépasser les limites de tonnage ou de gabarit d'un ouvrage, rouler sans ceinture.",
+   "lot": 2
+  },
+  {
+   "id": "cond-02",
+   "theme": "Conduite",
+   "fiche": "cod2",
+   "sdis34": false,
+   "q": "Quand engage-t-on le crabotage du pont avant ou le passage en petites vitesses ?",
+   "choix": [
+    "Toujours à l'arrêt",
+    "En roulant à allure réduite",
+    "Uniquement en descente",
+    "Au dernier moment, dans l'obstacle"
+   ],
+   "bonne": 0,
+   "explication": "Passage en petites vitesses et crabotage : toujours à l'arrêt. Le blocage de différentiel s'engage lui aussi à l'arrêt (ou à allure réduite si une roue patine déjà) et se débloque dès le franchissement.",
+   "lot": 2
+  },
+  {
+   "id": "cond-03",
+   "theme": "Conduite",
+   "fiche": "cod6",
+   "sdis34": false,
+   "q": "Quelle famille de moyens élévateurs aériens permet à l'échelier de combiner plusieurs mouvements en même temps ?",
+   "choix": [
+    "Les échelles pivotantes à mouvements séquentiels (EPS)",
+    "Les échelles pivotantes à mouvements combinés (EPC)",
+    "Les échelles sur porteur (EP)",
+    "Les bras élévateurs aériens (BEA)"
+   ],
+   "bonne": 1,
+   "explication": "EPC : mouvements combinés en même temps, dans un temps déterminé (ancienne appellation EPA). EPS : mouvements motorisés mais non simultanés. BEA : bras articulé et/ou télescopique avec nacelle.",
+   "lot": 2
   }
  ]
 }

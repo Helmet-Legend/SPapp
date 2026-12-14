@@ -1,5 +1,5 @@
-// Vulcain Service Worker v1.69.94
-const CACHE_NAME = 'vulcain-v1.69.94';
+// Vulcain Service Worker v1.69.95
+const CACHE_NAME = 'vulcain-v1.69.95';
 const urlsToCache = [
   './',
   './index.html',
